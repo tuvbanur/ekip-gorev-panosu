@@ -1,0 +1,162 @@
+:root {
+  --ink: #18233a;
+  --muted: #55617a;
+  --page: #e6ebf2;
+  --surface: #ffffff;
+  --line: #c5cedb;
+  --accent: #2348a8;
+  --danger: #b0261c;
+
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  line-height: 1.45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Sayfa */
+.page-header {
+  padding: 1.25rem 1.5rem 1rem;
+}
+
+.page-header h1 {
+  font-size: 1.5rem;
+}
+
+main {
+  padding: 0 1.5rem 2rem;
+}
+
+.message {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 4rem 1rem;
+  text-align: center;
+}
+
+/* Pano */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.column h2 {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--muted);
+  font-size: 1.0625rem;
+}
+
+.column-in_progress h2 {
+  border-color: var(--accent);
+}
+
+.column-done h2 {
+  border-color: #23764f;
+}
+
+.count {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.column ul {
+  display: grid;
+  gap: 0.625rem;
+  list-style: none;
+}
+
+.column-empty {
+  color: var(--muted);
+}
+
+/* Kart */
+.card {
+  min-width: 0;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.card-overdue {
+  border-color: var(--danger);
+  box-shadow: inset 4px 0 0 var(--danger);
+}
+
+.card h3 {
+  margin-bottom: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  /* Boşluk içermeyen uzun bağlantılar kartı taşırmasın. */
+  overflow-wrap: anywhere;
+}
+
+.card dl {
+  display: grid;
+  gap: 0.125rem;
+  font-size: 0.875rem;
+}
+
+.card dl div {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+}
+
+.card dt {
+  color: var(--muted);
+}
+
+.priority-high {
+  font-weight: 700;
+}
+
+.overdue {
+  margin-left: 0.5rem;
+  color: var(--danger);
+}
+
+/* Dar ekranda sütunlar alt alta gelir. */
+@media (max-width: 720px) {
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
