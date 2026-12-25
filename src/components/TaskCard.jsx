@@ -1,12 +1,11 @@
 import { formatDate, isOverdue } from '../utils/dates.js'
-import { countOpenSubtasks } from '../utils/taskRules.js'
+import MoveButton from './MoveButton.jsx'
+import SubtaskList from './SubtaskList.jsx'
 
 const PRIORITY_LABELS = { high: 'Yüksek', medium: 'Orta', low: 'Düşük' }
 
-export default function TaskCard({ task, assignee }) {
+export default function TaskCard({ task, assignee, onMove, onToggleSubtask }) {
   const overdue = isOverdue(task)
-  const total = task.subtasks.length
-  const completed = total - countOpenSubtasks(task)
 
   return (
     <li className={overdue ? 'card card-overdue' : 'card'}>
@@ -30,15 +29,12 @@ export default function TaskCard({ task, assignee }) {
             {overdue && <strong className="overdue">Gecikti</strong>}
           </dd>
         </div>
-        {total > 0 && (
-          <div>
-            <dt>Alt görev</dt>
-            <dd>
-              {completed} / {total}
-            </dd>
-          </div>
-        )}
       </dl>
+
+      {task.subtasks.length > 0 && (
+        <SubtaskList task={task} onToggle={onToggleSubtask} />
+      )}
+      <MoveButton task={task} onMove={onMove} />
     </li>
   )
 }

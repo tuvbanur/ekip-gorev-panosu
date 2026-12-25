@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react'
 import Board from './components/Board.jsx'
 import { fetchBoard } from './services/taskService.js'
+import { getStatusLabel } from './utils/taskRules.js'
+import { moveTask, toggleSubtask } from './utils/taskUpdates.js'
 
 export default function App() {
   const [loadState, setLoadState] = useState('loading') // loading | error | ready
   const [attempt, setAttempt] = useState(1)
   const [users, setUsers] = useState([])
   const [tasks, setTasks] = useState([])
+  const [notice, setNotice] = useState(null)
 
   // attempt her değiştiğinde veri yeniden yüklenir.
   useEffect(() => {
@@ -28,6 +31,22 @@ export default function App() {
       ignore = true
     }
   }, [attempt])
+
+  // Bilgi mesajı 4 saniye sonra kaybolur.
+  useEffect(() => {
+    if (!notice) return
+    const timer = setTimeout(() => setNotice(null), 4000)
+    return () => clearTimeout(timer)
+  }, [notice])
+
+  function handleMove(task, newStatus) {
+    setTasks(moveTask(tasks, task.id, newStatus))
+    setNotice({ text: `“${task.title}” ${getStatusLabel(newStatus)} sütununa taşındı.` })
+  }
+
+  function handleToggleSubtask(taskId, subtaskId) {
+    setTasks(toggleSubtask(tasks, taskId, subtaskId))
+  }
 
   function handleRetry() {
     setLoadState('loading')
@@ -56,8 +75,20 @@ export default function App() {
           </div>
         )}
 
-        {loadState === 'ready' && <Board tasks={tasks} users={users} />}
+        {loadState === 'ready' && (
+          <Board
+            tasks={tasks}
+            users={users}
+            onMove={handleMove}
+            onToggleSubtask={handleToggleSubtask}
+          />
+        )}
       </main>
+
+      {/* Kutu hep sayfada durur; ekran okuyucu içine yazılan mesajı okur. */}
+      <div className="notice" role="status">
+        {notice && <p>{notice.text}</p>}
+      </div>
     </>
   )
 }

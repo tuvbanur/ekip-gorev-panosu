@@ -1,7 +1,7 @@
 import { STATUSES } from '../utils/taskRules.js'
 import TaskCard from './TaskCard.jsx'
 
-export default function Board({ tasks, users }) {
+export default function Board({ tasks, users, onMove, onToggleSubtask }) {
   return (
     <div className="board">
       {STATUSES.map((status) => {
@@ -22,6 +22,8 @@ export default function Board({ tasks, users }) {
                     key={task.id}
                     task={task}
                     assignee={users.find((user) => user.id === task.assigneeId)}
+                    onMove={onMove}
+                    onToggleSubtask={onToggleSubtask}
                   />
                 ))}
               </ul>
