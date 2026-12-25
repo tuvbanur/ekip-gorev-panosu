@@ -12,6 +12,10 @@ export function getNextStatus(status) {
   return next ? next.id : null
 }
 
+export function getStatusLabel(status) {
+  return STATUSES.find((item) => item.id === status).label
+}
+
 export function countOpenSubtasks(task) {
   return task.subtasks.filter((subtask) => !subtask.isDone).length
 }
