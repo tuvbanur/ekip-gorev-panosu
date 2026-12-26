@@ -315,8 +315,39 @@ dialog h2 {
   overflow-wrap: anywhere;
 }
 
-/* Dar ekranda sütunlar alt alta gelir. */
+/* Sütunlara geçiş bağlantıları yalnızca klavyeyle gelince görünür. */
+.skip-links a {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-links a:focus {
+  position: static;
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Sekmeler yalnızca telefonda kullanılır. */
+.tabs {
+  display: none;
+}
+
+/* Telefon: aynı anda yalnızca seçili sekmenin sütunu görünür. */
 @media (max-width: 720px) {
+  .page-header {
+    padding: 1rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.25rem;
+  }
+
+  main {
+    padding: 0 1rem 2rem;
+  }
+
   .filters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -326,7 +357,44 @@ dialog h2 {
     grid-column: 1 / -1;
   }
 
+  /* Kartlar kayarken sekmeler ekranın üstünde kalır. */
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    margin: 0 -1rem 1rem;
+    padding: 0 1rem;
+    background: var(--page);
+  }
+
+  .tabs button {
+    min-height: 48px;
+    padding: 0 0.25rem;
+    border-bottom: 3px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+
+  .tabs button[aria-pressed='true'] {
+    border-bottom-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .skip-links {
+    display: none;
+  }
+
   .board {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .column[data-active='false'],
+  .column h2 {
+    display: none;
   }
 }
