@@ -7,7 +7,7 @@ export default function TaskCard({ task, assignee, onMove, onToggleSubtask }) {
   const overdue = isOverdue(task)
 
   return (
-    <li className={overdue ? 'card card-overdue' : 'card'}>
+    <li className={overdue ? 'card card-overdue' : 'card'} tabIndex={-1}>
       <h3>{task.title}</h3>
 
       <dl>
