@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import Board from './components/Board.jsx'
+import FilterBar from './components/FilterBar.jsx'
 import NewTaskForm from './components/NewTaskForm.jsx'
 import { fetchBoard } from './services/taskService.js'
+import { EMPTY_FILTERS, filterTasks } from './utils/filterTasks.js'
 import { createTask } from './utils/newTask.js'
 import { getStatusLabel } from './utils/taskRules.js'
 import { moveTask, toggleSubtask } from './utils/taskUpdates.js'
@@ -11,7 +13,11 @@ export default function App() {
   const [attempt, setAttempt] = useState(1)
   const [users, setUsers] = useState([])
   const [tasks, setTasks] = useState([])
+  const [filters, setFilters] = useState(EMPTY_FILTERS)
   const [notice, setNotice] = useState(null)
+
+  // Ayrı bir state değil; görevler veya filtreler değişince yeniden hesaplanır.
+  const visibleTasks = filterTasks(tasks, filters)
 
   // attempt her değiştiğinde veri yeniden yüklenir.
   useEffect(() => {
@@ -45,6 +51,8 @@ export default function App() {
     const newTask = createTask(values, tasks)
     // Yeni görev, hemen görülebilsin diye listenin başına eklenir.
     setTasks([newTask, ...tasks])
+    // Yeni görev seçili filtreye uymuyorsa görünmez; o zaman filtreleri temizleriz.
+    if (filterTasks([newTask], filters).length === 0) setFilters(EMPTY_FILTERS)
     setNotice({ text: `“${newTask.title}” To Do sütununa eklendi.` })
   }
 
@@ -88,12 +96,25 @@ export default function App() {
         )}
 
         {loadState === 'ready' && (
-          <Board
-            tasks={tasks}
-            users={users}
-            onMove={handleMove}
-            onToggleSubtask={handleToggleSubtask}
-          />
+          <>
+            <FilterBar users={users} filters={filters} onChange={setFilters} />
+            <p className="result-count" role="status">
+              {tasks.length} görevden {visibleTasks.length} tanesi gösteriliyor.
+            </p>
+
+            {visibleTasks.length > 0 ? (
+              <Board
+                tasks={visibleTasks}
+                users={users}
+                onMove={handleMove}
+                onToggleSubtask={handleToggleSubtask}
+              />
+            ) : (
+              <p className="message">
+                Aramana uyan görev yok. Farklı bir kelime dene veya filtreleri temizle.
+              </p>
+            )}
+          </>
         )}
       </main>
 
