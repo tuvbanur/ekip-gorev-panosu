@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import Board from './components/Board.jsx'
+import NewTaskForm from './components/NewTaskForm.jsx'
 import { fetchBoard } from './services/taskService.js'
+import { createTask } from './utils/newTask.js'
 import { getStatusLabel } from './utils/taskRules.js'
 import { moveTask, toggleSubtask } from './utils/taskUpdates.js'
 
@@ -39,6 +41,13 @@ export default function App() {
     return () => clearTimeout(timer)
   }, [notice])
 
+  function handleCreate(values) {
+    const newTask = createTask(values, tasks)
+    // Yeni görev, hemen görülebilsin diye listenin başına eklenir.
+    setTasks([newTask, ...tasks])
+    setNotice({ text: `“${newTask.title}” To Do sütununa eklendi.` })
+  }
+
   function handleMove(task, newStatus) {
     setTasks(moveTask(tasks, task.id, newStatus))
     setNotice({ text: `“${task.title}” ${getStatusLabel(newStatus)} sütununa taşındı.` })
@@ -57,6 +66,9 @@ export default function App() {
     <>
       <header className="page-header">
         <h1>Ekip Görev Panosu</h1>
+        {loadState === 'ready' && (
+          <NewTaskForm users={users} onCreate={handleCreate} />
+        )}
       </header>
 
       <main>

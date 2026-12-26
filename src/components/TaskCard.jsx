@@ -1,8 +1,7 @@
 import { formatDate, isOverdue } from '../utils/dates.js'
+import { getPriorityLabel } from '../utils/priorities.js'
 import MoveButton from './MoveButton.jsx'
 import SubtaskList from './SubtaskList.jsx'
-
-const PRIORITY_LABELS = { high: 'Yüksek', medium: 'Orta', low: 'Düşük' }
 
 export default function TaskCard({ task, assignee, onMove, onToggleSubtask }) {
   const overdue = isOverdue(task)
@@ -19,7 +18,7 @@ export default function TaskCard({ task, assignee, onMove, onToggleSubtask }) {
         <div>
           <dt>Öncelik</dt>
           <dd className={`priority-${task.priority}`}>
-            {PRIORITY_LABELS[task.priority]}
+            {getPriorityLabel(task.priority)}
           </dd>
         </div>
         <div>
